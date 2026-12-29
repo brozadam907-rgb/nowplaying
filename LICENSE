@@ -1,0 +1,42 @@
+Now Playing - All Rights Reserved
+Copyright (c) 2026 YTmortik
+
+1. Ownership. Now Playing (the "Mod"), including its code, textures, icon, name
+   and documentation, is owned by YTmortik. All rights are reserved except those
+   given below.
+
+2. Permission to use. You may download the Mod from its official page and use it
+   for personal play, including on public and private servers, and in videos,
+   streams and screenshots, monetized or not.
+
+3. Modpacks. You may include the Mod in a modpack only if the pack gets the file
+   from the official Modrinth project (for example as a Modrinth dependency) and
+   does not contain a copy of the file itself.
+
+4. No redistribution. You may not upload, mirror, share or otherwise distribute
+   the Mod's files, in whole or in part, anywhere except the official page.
+
+5. No modified versions. You may not modify, decompile, reverse engineer or
+   repackage the Mod for the purpose of distributing it, except where the law
+   gives you that right regardless of this license.
+
+6. No commercial use of the Mod itself. You may not sell the Mod or access to it,
+   or include it in a paid product.
+
+7. Third-party parts. The package cz.ytmortik.nowplaying.mp3 is a modified copy of
+   JLayer (JavaZOOM and contributors), licensed under the GNU Lesser General
+   Public License 2.1. Its source code and license text are included in the Mod
+   file in META-INF/jlayer-source. That part is not covered by this license, and
+   nothing in this license limits the rights the LGPL gives you.
+
+8. No warranty. The Mod is provided "as is", without warranty of any kind.
+   YTmortik is not liable for any damage, data loss or account issues that come
+   from using it.
+
+9. Changes. These terms may be updated with new versions of the Mod.
+
+Spotify: Now Playing uses the Spotify Web API. It is not affiliated with, endorsed
+by or sponsored by Spotify. Spotify is a trademark of Spotify AB.
+
+Privacy: your Spotify login is stored only on your computer, in
+config/nowplaying.json. The Mod sends nothing to YTmortik.
