@@ -1,0 +1,89 @@
+name: Bug report
+description: Something in Now Playing doesn't work
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the [wiki's Problems section](https://brozadam907-rgb.github.io/nowplaying/wiki/#problems) first – many issues are solved there.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Tell us what went wrong and what you expected instead.
+      placeholder: When I click Log in with Spotify, nothing happens…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Press M
+        2. Click …
+        3. See error
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Music source
+      options:
+        - Spotify Premium
+        - Spotify Free
+        - My own MP3s
+    validations:
+      required: true
+  - type: dropdown
+    id: clientid
+    attributes:
+      label: Client ID
+      options:
+        - Built-in (empty field)
+        - My own Client ID
+        - Not using Spotify
+  - type: input
+    id: modversion
+    attributes:
+      label: Now Playing version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: mcversion
+    attributes:
+      label: Minecraft version
+      placeholder: "1.21.11"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: List other mods you use (or say "none").
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Upload or paste logs/latest.log from your Minecraft folder (or a link to mclo.gs). Never post config/nowplaying.json – it contains your Spotify login.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I read the Problems section of the wiki.
+          required: true
+        - label: I use the latest version of Now Playing and Fabric API.
+          required: true

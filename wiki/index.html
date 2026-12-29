@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now Playing – Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f10;--panel:#181819;--line:#2a2a2c;--ink:#f4f4f5;--sub:#a8a8ad;--green:#1ed760;--red:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
+h2{font-size:28px;line-height:1.15;margin:0 0 14px}
+h3{font-size:19px;margin:24px 0 6px}
+p,li{color:var(--sub)}
+b,strong{color:var(--ink)}
+code,kbd{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#232325;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink);overflow-wrap:anywhere}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,#103b23 0%,#0f0f10 72%);padding:52px 0 40px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.tag{display:inline-block;background:var(--green);color:#04140d;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{font-size:clamp(38px,6vw,58px);line-height:1.05;margin:16px 0 10px;font-weight:900}
+.hero p{font-size:18px;margin:0 0 20px;max-width:620px;color:#cfd3d0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none}
+.btn.p{background:var(--green);color:#04140d}.btn.s{border:1px solid #7c7c7c;color:var(--ink)}
+.eq{display:flex;gap:7px;align-items:flex-end;height:130px}
+.eq i{display:block;width:22px;border-radius:6px;background:linear-gradient(#5dff9c,#12a84a)}
+@media(max-width:640px){.eq{display:none}.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Wiki</span>
+      <h1>Now Playing</h1>
+      <p>Everything about the mod: installing it, logging in to Spotify, playing your own MP3s, the key binds and fixing problems.</p>
+      <div class="btns">
+        <a class="btn p" href="#install">Get started</a>
+        <a class="btn s" href="#problems">Something doesn't work</a>
+        <a class="btn s" href="https://github.com/brozadam907-rgb/nowplaying/issues">Report a bug</a>
+      </div>
+    </div>
+    <div class="eq" aria-hidden="true"><i style="height:45%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:40%"></i></div>
+  </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(15,15,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.toc a{flex:none;color:var(--sub);text-decoration:none;font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px}
+nav.toc a:hover{background:#232325;color:var(--ink)}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc"><div class="wrap">
+  <a href="#install">Install</a><a href="#keys">Keys</a><a href="#spotify">Spotify</a><a href="#clientid">Own Client ID</a><a href="#mp3">Your MP3s</a><a href="#panel">The panel</a><a href="#bar">Now Playing bar</a><a href="#settings">Settings</a><a href="#problems">Problems</a><a href="#faq">FAQ</a>
+</div></nav>
+
+<style>
+section.s{padding-block:46px 10px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 52px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#04140d;font-weight:900;display:grid;place-items:center}
+.req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.req div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.req b{display:block;font-size:20px}
+.req span{color:var(--sub);font-size:14px}
+@media(max-width:700px){.req{grid-template-columns:1fr}}
+</style>
+<section class="s wrap" id="install">
+  <h2>Install</h2>
+  <div class="req">
+    <div><b>1.21.11</b><span>Minecraft version</span></div>
+    <div><b>Fabric</b><span>Fabric Loader 0.17 or newer</span></div>
+    <div><b>Fabric API</b><span>Required, same game version</span></div>
+  </div>
+  <ol class="steps">
+    <li><b>Install Fabric</b> for Minecraft 1.21.11 with the Fabric installer (fabricmc.net), or make a Fabric 1.21.11 instance in your launcher (Modrinth App, Prism, CurseForge).</li>
+    <li><b>Download Now Playing and Fabric API</b> from Modrinth. In the Modrinth App you can just click Install.</li>
+    <li><b>Put both .jar files into the <code>mods</code> folder.</b> On Windows: <code>%appdata%\.minecraft\mods</code>. On macOS: <code>~/Library/Application Support/minecraft/mods</code>.</li>
+    <li><b>Start the game</b> with the Fabric profile, join a world and press <kbd>M</kbd>. The music panel opens.</li>
+  </ol>
+  <p>The mod is client-side only. It works on every server, the server does not need it.</p>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:700;font-size:14px}
+td:first-child{white-space:nowrap}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:14px 18px;margin:18px 0}
+.note.warn{border-left-color:#f5b742}
+.note p{margin:0}
+</style>
+<section class="s wrap" id="keys">
+  <h2>Key binds</h2>
+  <table>
+    <thead><tr><th>Default key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>M</kbd></td><td>Open or close the music panel</td></tr>
+      <tr><td><kbd>K</kbd></td><td>Play / pause</td></tr>
+      <tr><td><kbd>]</kbd></td><td>Next song</td></tr>
+      <tr><td><kbd>[</kbd></td><td>Previous song (or back to the start of the song)</td></tr>
+      <tr><td><kbd>J</kbd></td><td>Show / hide the Now Playing bar</td></tr>
+      <tr><td>Not set</td><td>Volume up / volume down (by 10%)</td></tr>
+    </tbody>
+  </table>
+  <p>Change them in <b>Options → Controls → Key Binds → Now Playing</b>. Inside the panel, <kbd>Space</kbd> also plays/pauses and <kbd>Ctrl</kbd> + <kbd>F</kbd> jumps to search.</p>
+</section>
+
+<section class="s wrap" id="spotify">
+  <h2>Spotify</h2>
+  <p>Now Playing <b>controls</b> Spotify – it does not play Spotify audio by itself. The music plays in the official Spotify app on your computer, phone or in a web browser, and you control it from Minecraft.</p>
+  <ol class="steps">
+    <li><b>Open Spotify</b> on your computer (or phone) and play any song once, so Spotify knows which device to use.</li>
+    <li>In Minecraft press <kbd>M</kbd> and click <b>Log in with Spotify</b>.</li>
+    <li>Your browser opens the Spotify login page. Log in and click <b>Agree</b>.</li>
+    <li>The browser shows "You're logged in!". Go back to Minecraft – your playlists appear in <b>Your Library</b>.</li>
+  </ol>
+  <div class="note warn"><p><b>Spotify Premium</b> is needed to control playback (play, pause, skip, choose songs). With a free account the bar can still show what is playing, and you change songs in the Spotify app.</p></div>
+  <div class="note"><p><b>"Can't log in?"</b> Spotify lets each developer app be used only by a few people it has approved. If the login says you are not registered for the app, set up your own Client ID – it takes about 2 minutes. See the next section.</p></div>
+</section>
+
+<section class="s wrap" id="clientid">
+  <h2>Use your own Client ID</h2>
+  <p>The same guide is built into the mod: on the login screen click <b>Can't log in? Set up your own Client ID</b>.</p>
+  <ol class="steps">
+    <li>Open the <a href="https://developer.spotify.com/dashboard">Spotify Developer Dashboard</a> and log in with your Spotify account. Accept the terms if Spotify asks.</li>
+    <li>Click <b>Create app</b>. App name: <code>Now Playing</code>. Description: <code>Minecraft mod</code>. Website can stay empty.</li>
+    <li>Under <b>Redirect URIs</b> paste exactly <code>http://127.0.0.1:43819/callback</code> and click <b>Add</b>.</li>
+    <li>Under "Which API/SDKs are you planning to use?" tick <b>Web API</b>, agree to the terms and click <b>Save</b>.</li>
+    <li>Open your app's <b>Settings</b> and copy the <b>Client ID</b> (not the client secret – the mod never needs it).</li>
+    <li>In Minecraft: panel → <b>Settings</b> (gear icon) → <b>Spotify Client ID</b>, paste it, then click <b>Log in</b>.</li>
+  </ol>
+  <p>Spotify may ask for a Premium account to create a developer app.</p>
+</section>
+
+<section class="s wrap" id="mp3">
+  <h2>Your own MP3s</h2>
+  <p>No Spotify account? Play your own music right inside Minecraft.</p>
+  <ol class="steps">
+    <li>Panel → <b>Local files</b> (bottom of Your Library) → <b>Open music folder</b>. The folder is <code>.minecraft/nowplaying-music</code>.</li>
+    <li>Copy your <code>.mp3</code> files there. Sub-folders work too.</li>
+    <li>Click <b>Refresh</b> and pick a song.</li>
+  </ol>
+  <p>Name files <code>Artist - Title.mp3</code> and the mod shows the artist and title separately. Only MP3 is supported. Volume, shuffle, next/previous and seeking work like with Spotify; when a song ends, the next one starts.</p>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.feat h3{margin:0 0 4px}
+.feat p{margin:0;font-size:15.5px}
+@media(max-width:700px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="s wrap" id="panel">
+  <h2>The panel</h2>
+  <div class="feat">
+    <div><h3>Home</h3><p>Shortcuts to your first playlists (hover for a green play button) and your recently played songs.</p></div>
+    <div><h3>Your Library</h3><p>Liked Songs, your playlists and Local files on the left. Click one to open it.</p></div>
+    <div><h3>Playlists</h3><p>Big header with a play button and the song list. Click a song to play it; the one playing is green.</p></div>
+    <div><h3>Search</h3><p>Type in the search box at the top and press Enter. Shows the top 10 songs from Spotify (or your MP3s when not logged in).</p></div>
+    <div><h3>Player bar</h3><p>Shuffle, previous, play/pause, next and repeat. Click or drag the progress bar to seek, drag the volume bar on the right.</p></div>
+    <div><h3>Settings</h3><p>Gear icon at the top right: account, music source, the Now Playing bar, key list and Client ID.</p></div>
+  </div>
+  <p>The panel doesn't pause the game. Close it with <kbd>M</kbd>, <kbd>Esc</kbd> or the ✕ button.</p>
+</section>
+
+<section class="s wrap" id="bar">
+  <h2>Now Playing bar</h2>
+  <p>A small bar at the top of the screen with the cover, song, artist, a play/pause icon and a green progress line. It only shows while something is playing, hides when you press <kbd>F1</kbd> and while the panel is open. Short messages (like "Volume 60%") show under it.</p>
+  <p>Turn it on or off with <kbd>J</kbd>. Move it (top left, top center, top right) and turn the progress line on or off in <b>Settings → Now Playing bar</b>.</p>
+</section>
+
+<section class="s wrap" id="settings">
+  <h2>Settings &amp; config file</h2>
+  <table class="stack">
+    <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Account</td><td>Shows who is logged in and if the account is Premium. Log in / log out.</td></tr>
+      <tr><td>Play from</td><td>Switch between Spotify and your own MP3s.</td></tr>
+      <tr><td>Show the bar</td><td>Turns the Now Playing bar on or off (same as <kbd>J</kbd>).</td></tr>
+      <tr><td>Position</td><td>Top center, top right or top left.</td></tr>
+      <tr><td>Show progress</td><td>The green line under the song.</td></tr>
+      <tr><td>Spotify Client ID</td><td>Empty = built-in one. Paste your own here.</td></tr>
+    </tbody>
+  </table>
+  <p>Everything is saved in <code>config/nowplaying.json</code>. Your Spotify login is stored there too, only on your computer – never share that file. To reset the mod, close the game and delete it.</p>
+</section>
+
+<style>
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+summary{cursor:pointer;padding:15px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 18px 16px}
+</style>
+<section class="s wrap" id="problems">
+  <h2>Problems</h2>
+  <details><summary>"Open Spotify on your computer or phone first"</summary><p>Spotify has no active device. Open the Spotify app, play any song for a second, then try again from Minecraft. The mod tries to switch to an open Spotify app by itself.</p></details>
+  <details><summary>"Controlling playback needs Spotify Premium"</summary><p>Spotify only lets Premium accounts be controlled by other apps. With a free account, use the Spotify app to change songs, or play your own MP3s.</p></details>
+  <details><summary>Login says INVALID_CLIENT: Invalid redirect URI</summary><p>Your own app's Redirect URI is not exactly <code>http://127.0.0.1:43819/callback</code>. Check for a missing <code>http://</code>, a space, or <code>localhost</code> instead of <code>127.0.0.1</code>, save, and try again.</p></details>
+  <details><summary>Login works in the browser, but Minecraft says it failed / "not registered"</summary><p>Your Spotify account isn't allowed to use the built-in Client ID. Use your own Client ID (see above) – then it always works for you.</p></details>
+  <details><summary>Nothing happens after clicking "Log in with Spotify"</summary><p>The login page opens in your default browser – check if it opened behind the game. If it still does nothing, another program may be using port 43819; restart the game and try again.</p></details>
+  <details><summary>"Your Spotify login expired"</summary><p>You logged out on Spotify's website, changed your Client ID or removed the app's access. Just log in again in the panel.</p></details>
+  <details><summary>My MP3s don't show up</summary><p>Make sure they are in <code>.minecraft/nowplaying-music</code> (use the Open music folder button), end with <code>.mp3</code>, and click Refresh. Other formats (m4a, flac, wav) are not supported.</p></details>
+  <details><summary>A song name is cut off with "…"</summary><p>That is on purpose: long names are shortened so they fit in the bar. The full name is in the panel.</p></details>
+  <p>Still stuck? <a href="https://github.com/brozadam907-rgb/nowplaying/issues/new/choose">Open an issue</a> and attach <code>logs/latest.log</code> from your Minecraft folder.</p>
+</section>
+
+<section class="s wrap" id="faq">
+  <h2>FAQ</h2>
+  <details><summary>Can the mod play Spotify music without the Spotify app?</summary><p>No. Spotify doesn't allow other apps to play its audio. Sound always comes from the official Spotify app; the mod controls it.</p></details>
+  <details><summary>Can other players hear my music?</summary><p>No. Everything happens on your computer only. Other players don't see or hear anything.</p></details>
+  <details><summary>Does it work on servers?</summary><p>Yes, on any server. It is client-side only and doesn't need to be on the server.</p></details>
+  <details><summary>Is my Spotify password safe?</summary><p>The mod never sees your password – you log in on Spotify's own page. It only keeps a login token on your computer and talks only to Spotify.</p></details>
+  <details><summary>Can I put it in my modpack?</summary><p>Yes, if the pack downloads it from Modrinth and doesn't include a copy of the file. See the <a href="../">license</a>.</p></details>
+  <details><summary>Will there be other Minecraft versions?</summary><p>Yes, newer versions are planned. Follow the mod on Modrinth to get notified.</p></details>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 40px;color:var(--sub);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Now Playing · Made by YTmortik · Not affiliated with Spotify</span>
+    <span><a href="../">License</a> · <a href="https://github.com/brozadam907-rgb/nowplaying/issues">Issues</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
